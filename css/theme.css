@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
+/* =========================================================
+   Theme ERDE (Geographie) – warmes Papier mit Höhenlinien, dunkles Gestein,
+   Bohrkern als Fortschrittssäule. Archivo (breit) + IBM Plex Sans/Mono.
+   Grundtokens stehen in style.css; hier nur Schriften und die beiden
+   Signalfarben dieses Lernzettels: Lava-Orange (--accent) und Gletscher-Blau (--water-ink).
+   ========================================================= */
+:root{
+  --font-sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"Archivo","IBM Plex Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --accent:#c2410c;--water-ink:#2d6a8e;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--accent:#f07a3e;--water-ink:#7fb6d8}
+}
+:root[data-theme="dark"]{--accent:#f07a3e;--water-ink:#7fb6d8}
+
+/* ---------- Zusatzfarben für die Abbildungen (hell/dunkel) ---------- */
+:root{
+  --ice:#e6f1f7;--ice-2:#bcd7e6;--ice-line:#7fa9c2;
+  --lava:#d9541a;--magma:#e88a4a;--magma-soft:#f6d3b8;
+  --rock:#b9a68a;--rock-2:#8d7b63;--mantle:#e9c9a6;--core:#d79a5e;
+  --sed:#e6d6a8;--sed-2:#cdb77c;--veg:#a9c48f;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ice:#2a3c48;--ice-2:#3c5868;--ice-line:#7fb6d8;
+    --lava:#f07a3e;--magma:#b8612c;--magma-soft:#4a2c1c;
+    --rock:#5a4d3c;--rock-2:#7a6a54;--mantle:#4d3a2a;--core:#6e4a2a;
+    --sed:#6f6240;--sed-2:#94804f;--veg:#40573a;
+  }
+}
+:root[data-theme="dark"]{
+  --ice:#2a3c48;--ice-2:#3c5868;--ice-line:#7fb6d8;
+  --lava:#f07a3e;--magma:#b8612c;--magma-soft:#4a2c1c;
+  --rock:#5a4d3c;--rock-2:#7a6a54;--mantle:#4d3a2a;--core:#6e4a2a;
+  --sed:#6f6240;--sed-2:#94804f;--veg:#40573a;
+}
+.f-ice{fill:var(--ice)}.f-ice2{fill:var(--ice-2)}.s-ice{stroke:var(--ice-line)}
+.f-lava{fill:var(--lava)}.s-lava{stroke:var(--lava)}
+.f-magma{fill:var(--magma)}.f-magma-soft{fill:var(--magma-soft)}
+.f-rock{fill:var(--rock)}.f-rock2{fill:var(--rock-2)}
+.f-mantle{fill:var(--mantle)}.f-core{fill:var(--core)}
+.f-sed{fill:var(--sed)}.f-sed2{fill:var(--sed-2)}.f-veg{fill:var(--veg)}
+.s-bg{stroke:var(--surface)}
+.fig .t-ice,.mat .t-ice{fill:var(--water-ink)}
+/* Klausurblätter: Materialien bleiben im Druck schwarzweiß lesbar */
+@media print{
+  :root{--ice:#eef5f9;--ice-2:#d3e5ee;--magma:#f0b48a;--magma-soft:#fbe6d6;--rock:#d6c8b2;--rock-2:#b3a184;--mantle:#f1dcc4;--core:#e3b585;--sed:#efe4c4;--sed-2:#dccb9a;--veg:#cfe0bf}
+}
+:root{--snow:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--snow:#c9d6de}}
+:root[data-theme="dark"]{--snow:#c9d6de}
+.f-snow{fill:var(--snow)}
+
+/* Klausur-Tabellen: auf schmalen Bildschirmen waagerecht scrollen statt die Seite zu verbreitern */
+.mat-scroll{overflow-x:auto;max-width:100%}
+@media print{.mat-scroll{overflow:visible}}
